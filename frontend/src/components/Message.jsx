@@ -1,3 +1,5 @@
+import ReactMarkdown from "react-markdown";
+
 function Message({ text, sender, products }) {
   return (
     <div className="space-y-2">
@@ -10,7 +12,28 @@ function Message({ text, sender, products }) {
             : "bg-white text-gray-800"
         }`}
       >
-        {text}
+        {sender === "bot" ? (
+          <ReactMarkdown
+            components={{
+              strong: ({ children }) => (
+                <span className="font-bold">{children}</span>
+              ),
+              ol: ({ children }) => (
+                <ol className="list-decimal ml-4 space-y-1">{children}</ol>
+              ),
+              ul: ({ children }) => (
+                <ul className="list-disc ml-4 space-y-1">{children}</ul>
+              ),
+              p: ({ children }) => (
+                <p className="mb-1">{children}</p>
+              ),
+            }}
+          >
+            {text}
+          </ReactMarkdown>
+        ) : (
+          text
+        )}
       </div>
 
       {/* Product Cards */}
@@ -38,9 +61,6 @@ function Message({ text, sender, products }) {
 }
 
 export default Message;
-
-
-
 
 
 
